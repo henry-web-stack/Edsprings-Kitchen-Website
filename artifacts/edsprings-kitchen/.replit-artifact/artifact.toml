@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Edspring’s Kitchen"
+description = "A welcoming restaurant website for Edspring’s Kitchen in Ekeki, Yenagoa, Bayelsa, with restaurant information and clear paths for customers to explore the food and make contact."
+version = "1.0.0"
+id = "artifacts/edsprings-kitchen"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21574
+
+[services.development]
+run = "pnpm --filter @workspace/edsprings-kitchen run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/edsprings-kitchen", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/edsprings-kitchen/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21574"
+BASE_PATH = "/"
