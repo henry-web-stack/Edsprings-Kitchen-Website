@@ -1,10 +1,13 @@
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { ArrowDownRight, ArrowRight, MapPin } from 'lucide-react';
+import Shop from '@/pages/shop';
+import Contact from '@/pages/contact';
+import { MAP_URL, PageMeta, SiteFooter, SiteHeader } from '@/components/site-shell';
 import {
   Route,
   Switch,
@@ -15,29 +18,10 @@ import {
 const queryClient = new QueryClient();
 
 function Home() {
-  useEffect(() => {
-    document.title = 'Edspring’s Kitchen — Ekeki, Yenagoa';
-    const description = 'Find Edspring’s Kitchen in Ekeki, Yenagoa, Bayelsa, Nigeria.';
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', description);
-  }, []);
-
-  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Edspring%27s+Kitchen%2C+Ekeki%2C+Yenagoa%2C+Bayelsa%2C+Nigeria';
-
   return (
     <div className="site-shell" data-testid="page-edsprings-kitchen">
-      <header className="topbar">
-        <a className="brand" href="#home" aria-label="Edspring’s Kitchen home" data-testid="link-home">
-          <span className="brand-mark" aria-hidden="true">EK</span>
-          <span>Edspring’s Kitchen</span>
-        </a>
-        <span className="topbar-note">A neighborhood place<br />in Ekeki, Yenagoa</span>
-      </header>
+      <PageMeta title="Edspring’s Kitchen — Ekeki, Yenagoa" description="Find Edspring’s Kitchen at Former Austrok Showroom, Ekeki Junction, Yenagoa, Bayelsa, Nigeria." />
+      <SiteHeader />
 
       <main>
         <section className="hero" id="home" aria-labelledby="hero-title">
@@ -49,7 +33,7 @@ function Home() {
               neighborhood spot in the heart of Yenagoa.
             </p>
             <div className="action-row">
-              <a className="map-button" href={mapUrl} target="_blank" rel="noreferrer" data-testid="link-open-map">
+              <a className="map-button" href={MAP_URL} target="_blank" rel="noreferrer" data-testid="link-open-map">
                 Find us on the map <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </a>
               <a className="quiet-link" href="#visit" data-testid="link-location-details">The location <ArrowDownRight size={13} aria-hidden="true" /></a>
@@ -125,7 +109,7 @@ function Home() {
                 Ekeki, Yenagoa<br />
                 Bayelsa, Nigeria
               </address>
-              <a className="address-link" href={mapUrl} target="_blank" rel="noreferrer" data-testid="link-location-map">
+              <a className="address-link" href={MAP_URL} target="_blank" rel="noreferrer" data-testid="link-location-map">
                 <MapPin size={15} aria-hidden="true" /> Search on Google Maps <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -146,14 +130,7 @@ function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <a className="brand" href="#home" data-testid="link-footer-home">
-          <span className="brand-mark" aria-hidden="true">EK</span>
-          <span>Edspring’s Kitchen</span>
-        </a>
-        <small>Ekeki, Yenagoa · Bayelsa, Nigeria</small>
-        <small>A neighborhood place to find.</small>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
@@ -165,6 +142,8 @@ function Router() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/shop" component={Shop} />
+        <Route path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>
