@@ -26,7 +26,7 @@ Many local restaurants rely solely on word-of-mouth or social media pages to sha
 ## 🛠️ Built With
 
 * **Frontend:** HTML5, CSS3, JavaScript [Add or adjust frameworks/libraries if used, e.g., TypeScript, Tailwind CSS]
-* **Hosting:** [e.g., GitHub Pages / Replit / Netlify]
+* **Hosting:** [e.g., GitHub Pages / Netlify]
 
 ---
 
