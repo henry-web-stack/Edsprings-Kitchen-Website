@@ -30,14 +30,6 @@ Many local restaurants rely solely on word-of-mouth or social media pages to sha
 
 ---
 
-## 📸 Preview
-
-*(Tip: Upload 1–2 screenshots of your site into a `screenshots/` folder in your repository and update the link below)*
-
-![Homepage Concept Preview](screenshots/home.png)
-
----
-
 ## 🚀 Run Locally
 
 To inspect or run this project on your machine:
